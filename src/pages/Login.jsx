@@ -28,10 +28,10 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const res = await adminApi.post("/admin/login", {
-        email,
-        password,
-      });
+     const res = await adminApi.post("/admin/login", {
+  email: email.trim().toLowerCase(),
+  password,
+});
 
       localStorage.setItem("adminToken", res.data.token);
 
